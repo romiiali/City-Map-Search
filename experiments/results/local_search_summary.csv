@@ -1,0 +1,4 @@
+algorithm,parameters,runs_ok,runs_failed,best_cost,average_cost,worst_cost,std_cost,optimal_cost,avg_gap_percent,avg_time_s,total_time_s
+HC,"{'max_iters': 20000, 'patience': 2000, 'restarts': 5, 'max_walk': 8}",10,0,232.0,269.26,300.7,24.39,223.6,20.42,1.4736,14.7355
+SA,"{'T0': 60.0, 'alpha': 0.9995, 'T_min': 0.1, 'max_iters': 50000, 'max_walk': 8}",10,0,228.0,333.68,423.4,63.39,223.6,49.23,0.5504,5.5035
+GA,"{'pop_size': 100, 'generations': 200, 'mutation_rate': 0.5}",10,0,223.6,226.72,232.8,3.11,223.6,1.4,1.6516,16.516

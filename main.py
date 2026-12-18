@@ -6,8 +6,11 @@ from algorithms.ids import ids
 # from algorithms.astar import astar
 from algorithms.bfs_visualization import visualize_bfs, visualize_bfs_tree
 
+from algorithms.hillclimbing import hill_climbing
+from algorithms.simulatedAnnealing import simulated_annealing
 
-# 7000 cities -> 7000 states (project needs 1K-10K states).
+
+# 2000 cities -> 2000 states (project needs 1K-10K states).
 print("Building map (takes about a minute)...")
 problem = CityMapProblem(num_cities=2000, seed=42)
 print("Problem ready:", problem.start, "->", problem.goal)
@@ -20,6 +23,8 @@ algorithms = {
     "DFS": dfs,
     "UCS": ucs,
     "IDS": ids,
+    "HC": hill_climbing, 
+    "SA": simulated_annealing,
 }
 
 results = {name: run(problem) for name, run in algorithms.items()}

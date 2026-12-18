@@ -3,11 +3,12 @@ from algorithms.bfs import bfs
 from algorithms.dfs import dfs
 from algorithms.ucs import ucs
 from algorithms.ids import ids
-# from algorithms.astar import astar
+from algorithms.greedy import greedy
+from algorithms.astar import astar
 
-# 7000 cities -> 7000 states (project needs 1K-10K states).
+# 2000 cities -> 2000 states (project needs 1K-10K states).
 print("Building map (takes about a minute)...")
-problem = CityMapProblem(num_cities=7000, seed=42)
+problem = CityMapProblem(num_cities=2000, seed=42)
 print("Problem ready:", problem.start, "->", problem.goal)
 print("Reachable states:", problem.count_states())
 print()
@@ -18,6 +19,11 @@ algorithms = {
     "DFS": dfs,
     "UCS": ucs,
     "IDS": ids,
+    # Phase II - informed search, each with both heuristics
+    "Greedy-h1": lambda p: greedy(p, p.h1),
+    "Greedy-h2": lambda p: greedy(p, p.h2),
+    "A*-h1": lambda p: astar(p, p.h1),
+    "A*-h2": lambda p: astar(p, p.h2),
 }
 
 results = {name: run(problem) for name, run in algorithms.items()}

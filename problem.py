@@ -64,7 +64,10 @@ class CityMapProblem:
     def _add_road(self, a, b):
         # Road length >= straight-line distance, so the straight-line
         # heuristic stays ADMISSIBLE. (Keep this property if you edit it!)
-        d = round(self._euclid(a, b) * 1.1, 1)
+        # Phase II fix: round UP to 0.1, never down. The old round() made
+        # some short roads shorter than the straight line (h1 overestimated)
+        # and made the cheapest road 0.0 (so h2 was always 0).
+        d = math.ceil(self._euclid(a, b) * 1.1 * 10) / 10
         self.graph[a][b] = d
         self.graph[b][a] = d
 

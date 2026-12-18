@@ -4,10 +4,12 @@ from algorithms.dfs import dfs
 from algorithms.ucs import ucs
 from algorithms.ids import ids
 # from algorithms.astar import astar
+from algorithms.bfs_visualization import visualize_bfs, visualize_bfs_tree
+
 
 # 7000 cities -> 7000 states (project needs 1K-10K states).
 print("Building map (takes about a minute)...")
-problem = CityMapProblem(num_cities=7000, seed=42)
+problem = CityMapProblem(num_cities=2000, seed=42)
 print("Problem ready:", problem.start, "->", problem.goal)
 print("Reachable states:", problem.count_states())
 print()
@@ -32,9 +34,14 @@ for name, r in results.items():
           f"{r['nodes_generated']:>12}{r['nodes_expanded']:>11}"
           f"{r['max_frontier']:>15}{r['time']:>11.4f}")
 
-# ----- sanity check: reported cost must equal the real cost of the path -----
 for name, r in results.items():
     assert abs(problem.path_cost(r["path"]) - r["cost"]) < 1e-6, name
 
 best = min(results, key=lambda n: results[n]["cost"])
 print(f"\nCheapest path found by: {best} (cost {results[best]['cost']:.1f})")
+
+
+result = bfs(problem)
+
+visualize_bfs(problem, result, save_as="bfs_map.png")
+visualize_bfs_tree(problem, result, save_as="bfs_tree.png")

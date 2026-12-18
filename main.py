@@ -6,9 +6,13 @@ from algorithms.ids import ids
 # from algorithms.astar import astar
 from algorithms.bfs_visualization import visualize_bfs, visualize_bfs_tree
 
+from algorithms.hillclimbing import hill_climbing
+from algorithms.simulatedAnnealing import simulated_annealing
+
 from algorithms.greedy import greedy
 from algorithms.astar import astar
 
+# 2000 cities -> 2000 states (project needs 1K-10K states).
 # 2000 cities -> 2000 states (project needs 1K-10K states).
 print("Building map (takes about a minute)...")
 problem = CityMapProblem(num_cities=2000, seed=42)
@@ -22,6 +26,8 @@ algorithms = {
     "DFS": dfs,
     "UCS": ucs,
     "IDS": ids,
+    "HC": hill_climbing, 
+    "SA": simulated_annealing,
     # Phase II - informed search, each with both heuristics
     "Greedy-h1": lambda p: greedy(p, p.h1),
     "Greedy-h2": lambda p: greedy(p, p.h2),

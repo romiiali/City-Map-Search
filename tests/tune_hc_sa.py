@@ -6,8 +6,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from problem import CityMapProblem
 from algorithms.localsearch import avg_move_delta
-from algorithms.hill_climbing import hill_climbing
-from algorithms.simulated_annealing import simulated_annealing
+from algorithms.hillclimbing import hill_climbing
+from algorithms.simulatedAnnealing import simulated_annealing
 
 SEEDS = range(10)
 problem = CityMapProblem(num_cities=2000, seed=42)

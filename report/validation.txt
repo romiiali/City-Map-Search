@@ -1,0 +1,20 @@
+PASS: all graph searches return valid routes
+PASS: minimax chooses worst traffic and restores map
+
+PASS test_crossover_always_valid
+PASS test_crossover_fallback_without_shared_city
+PASS test_fitness_prefers_shorter_paths
+PASS test_ga_is_reproducible
+PASS test_ga_result_format_and_elitism
+PASS test_ga_tiny_population
+PASS test_is_valid_path_rejects_bad_paths
+PASS test_mutation_keeps_paths_valid
+PASS test_random_paths_are_valid
+PASS test_runner_csv_png_and_failure_handling
+All 10 tests passed.
+
+City127 City592 2000 3767 0.1 4.947760850303146
+start heuristics 136.72781767243583 2.8000000000000003
+consistency violations 0
+consistency violations 0
+h1 < h2: 0
